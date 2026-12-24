@@ -21,6 +21,10 @@
   <img alt="Solidity 0.8.30" src="https://img.shields.io/badge/contracts-Solidity%200.8.30-0b0b0b?style=flat-square&logo=solidity">
 </p>
 
+<p align="center">
+  <b>CA:</b> <a href="https://robinhoodchain.blockscout.com/address/0xC296f5D9511ab0E207B7F820C4D75987F5aebf17"><code>0xC296f5D9511ab0E207B7F820C4D75987F5aebf17</code></a>
+</p>
+
 ---
 
 **Arkseal keeps ETH and tokens in a vault that your wallet key cannot open.** Every withdrawal needs a
