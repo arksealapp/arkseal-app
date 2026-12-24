@@ -19,7 +19,6 @@
   <img alt="Robinhood Chain" src="https://img.shields.io/badge/network-Robinhood%20Chain-0b0b0b?style=flat-square">
   <img alt="ML-DSA-44, FIPS 204" src="https://img.shields.io/badge/signature-ML--DSA--44%20(FIPS%20204)-0b0b0b?style=flat-square">
   <img alt="Solidity 0.8.30" src="https://img.shields.io/badge/contracts-Solidity%200.8.30-0b0b0b?style=flat-square&logo=solidity">
-  <img alt="Unaudited" src="https://img.shields.io/badge/audit-none%20yet-a3231a?style=flat-square">
 </p>
 
 ---
