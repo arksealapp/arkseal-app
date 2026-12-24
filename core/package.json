@@ -1,0 +1,25 @@
+{
+  "name": "arkseal-core",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "fixtures": "tsx scripts/gen-fixtures.ts",
+    "check": "tsx scripts/check.ts",
+    "tokens": "tsx scripts/update-tokens.ts",
+    "demo": "tsx scripts/demo.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.1",
+    "@noble/post-quantum": "^0.7.1",
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

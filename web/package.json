@@ -1,0 +1,36 @@
+{
+  "name": "arkseal-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "local": "node scripts/local.mjs",
+    "dev": "vite",
+    "site": "node server/site.mjs",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "og": "node scripts/og.mjs",
+    "abi": "node scripts/gen-abi.mjs",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:admin": "node scripts/e2e-admin.mjs",
+    "rehearse": "node scripts/rehearse.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

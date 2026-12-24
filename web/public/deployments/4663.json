@@ -1,0 +1,16 @@
+{
+  "chainId": 4663,
+  "factory": "0x38E4A4291772AFE16fF584b5BB1CF9438c7160da",
+  "registry": "0x6985bF95a702CDc20e4D0C56cafA55d6B907D557",
+  "seals": "0xBA9A4984c086d7E999aD00Df3e743ede879fE1ca",
+  "verifier": "0x24D4bCd682dc47b081Cfe49281B7E6E6b5A53FD7",
+  "deployBlock": 144978273,
+  "codeHashes": {
+    "factory": "0xe6e86d4b6add392aa4e90faaa9440a28ed823f4fe0c74341383879774b728e0c",
+    "seals": "0x1f2fbee736477bbad348407ce011ec81e86dc7562861238b9f4e46537a2338c7"
+  },
+  "transactions": {
+    "factory": "0x60fbaaa1a25289f35d33cba4351e27fe02981dce385ed11738b39e962c8f7da2",
+    "seals": "0xbbd538ec50e37e7fc71c1e1bac04102cdd71ca7c30f4b6969d878f36fddcec47"
+  }
+}

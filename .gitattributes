@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.hex -text
+contracts/lib/** linguist-vendored -text
+contracts/src/vendor/** linguist-vendored -text
