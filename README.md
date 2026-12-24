@@ -31,10 +31,6 @@ Why it matters: a wallet address is a hash, but the first transaction it signs p
 chain for good. A large enough quantum computer could work out the private key from that. No such computer is
 known today.
 
-> [!WARNING]
-> Arkseal is experimental and has not been audited. A vault accepts 0.01 ETH at most. Deposit only what you
-> can afford to lose.
-
 ## What it does
 
 | | |
