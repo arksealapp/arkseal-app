@@ -19,9 +19,9 @@ float land(vec2 p, float blur){
 }
 void main(){
   vec2 p = (gl_FragCoord.xy - c) / R; float r = length(p);
-  vec3 bg = vec3(.9098);
+  vec3 bg = vec3(1.);
   float d = max(0., r - 1.);
-  vec3 col = mix(bg, vec3(1.), .95 * exp(-d * 22.) + .28 * exp(-d * 6.));
+  vec3 col = mix(bg, vec3(.48, .24, .93), .5 * exp(-d * 24.) + .16 * exp(-d * 7.));
   float inside = smoothstep(1. + 1. / R, 1. - 1. / R, r);
   if (inside > 0.) {
     float z = sqrt(max(0., 1. - r * r)), e = .0042;
@@ -44,7 +44,8 @@ void main(){
         + .7 * exp(-abs(q.y) * 900.) * exp(-abs(q.x) * 55.) + .5 * exp(-abs(q.x) * 900.) * exp(-abs(q.y) * 70.);
       s += g * k * .75;
     }
-    col = mix(col, min(s, 1.), inside);
+    // The light is worked out in grey; dark becomes violet, light stays white.
+    col = mix(col, mix(vec3(1.), vec3(.34, .10, .82), clamp((1. - s.r) * 1.75, 0., 1.)), inside);
   }
   o = vec4(col, 1.);
 }`;
