@@ -5,3 +5,4 @@ dist/
 web/public/deployments/31337.json
 web/server/.env
 web/server/data/
+contracts/broadcast/

@@ -17,13 +17,16 @@ export function Social() {
   ))}</div>;
 }
 
+const TICKER = '$ARKS';
+
+/** The token's ticker and address. Neither is shown until the admin has set the address. */
 export function ContractAddress() {
   const { ca } = useSite().site;
   const [state, setState] = useState('Copy');
   if (!ca) return null;
   const copy = async () => { try { await navigator.clipboard.writeText(ca); setState('Copied'); } catch { setState('Copy failed'); } setTimeout(() => setState('Copy'), 1800); };
   return (
-    <div className="ca"><span>CA</span><code className="mono" title={ca}><span className="full">{ca}</span><span className="cut">{ca.slice(0, 8)}…{ca.slice(-6)}</span></code>
+    <div className="ca"><b>{TICKER}</b><span>CA</span><code className="mono" title={ca}><span className="full">{ca}</span><span className="cut">{ca.slice(0, 8)}…{ca.slice(-6)}</span></code>
       <button type="button" onClick={() => void copy()} aria-label="Copy contract address">{state === 'Copied' ? <Check aria-hidden /> : <Copy aria-hidden />}<span aria-live="polite">{state}</span></button></div>
   );
 }

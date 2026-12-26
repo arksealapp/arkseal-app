@@ -2,12 +2,13 @@
 pragma solidity 0.8.30;
 
 import {ArksealBase} from "./ArksealBase.sol";
+import {Deployer} from "../script/Deployer.sol";
 import {ArksealVault, IKeyRegistry} from "../src/ArksealVault.sol";
 import {ArksealVaultFactory} from "../src/ArksealVaultFactory.sol";
 import {ArksealSeals} from "../src/ArksealSeals.sol";
 import {IMLDSAVerifier} from "../src/vendor/fireblocks-mldsa/IMLDSAVerifier.sol";
 
-contract ArksealFactorySealsTest is ArksealBase {
+contract ArksealFactorySealsTest is ArksealBase, Deployer {
     ArksealVaultFactory internal f;
     ArksealSeals internal s;
 
@@ -64,7 +65,7 @@ contract ArksealFactorySealsTest is ArksealBase {
         IMLDSAVerifier vf = IMLDSAVerifier(address(verifier));
         vm.expectRevert(ArksealVaultFactory.BadDependency.selector);
         new ArksealVaultFactory(vf, registry, 0);
-        vm.chainId(4663);
+        vm.chainId(57073);
         vm.expectRevert(ArksealVaultFactory.BadDependency.selector);
         new ArksealVaultFactory(vf, registry, 0.001 ether);
         vm.chainId(1);
@@ -72,6 +73,25 @@ contract ArksealFactorySealsTest is ArksealBase {
         new ArksealVaultFactory(vf, registry, 1);
         vm.expectRevert(ArksealSeals.BadDependency.selector);
         new ArksealSeals(IMLDSAVerifier(address(1)), IKeyRegistry(address(registry)));
+    }
+
+    /// The addresses and code hashes pinned in the factory are the ones the deployment script produces.
+    function test_ink_deployment_matches_the_pins() public {
+        vm.chainId(57073);
+        Deployed memory d = deployAll(0.01 ether);
+        ArksealVaultFactory live = ArksealVaultFactory(d.factory);
+        assertEq(address(live.verifier()), d.verifier);
+        assertEq(address(live.registry()), d.registry);
+        assertEq(live.ethCap(), 0.01 ether);
+        assertEq(address(ArksealSeals(d.seals).registry()), d.registry);
+        Deployed memory again = deployAll(0.01 ether);
+        assertEq(abi.encode(again), abi.encode(d));
+        vm.expectRevert("deployment failed");
+        this.deployExternal(0.011 ether);
+    }
+
+    function deployExternal(uint256 cap) external {
+        deployAll(cap);
     }
 
     function test_seal_once_per_key_and_only_with_its_signature() public {

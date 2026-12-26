@@ -1,0 +1,23 @@
+{
+  "chainId": 57073,
+  "factory": "0xBfBc93Cc17E348A75dF14E74Df115711De6E8d49",
+  "registry": "0xBaac41FDFA92431d93955055c8a63A15290e799d",
+  "seals": "0x7BcaD0efaCd707ED0813F000F31C210c80cDfc73",
+  "verifier": "0xE598f766725Ff0D49B51F5092CbcE7Fbf322bb93",
+  "helper": "0x74b938919951bfbd918562FD2581B587E2d0BD40",
+  "deployBlock": 64786061,
+  "codeHashes": {
+    "helper": "0x4afb4435879cdf8e50474c7aab2bc3a679caed432550ad6dba64f509309a817b",
+    "verifier": "0x34a1370c3ddbc6db2fe3d52b58c2900f8c8cc8b82d75e6d9c1cc3af0bc72fdc7",
+    "registry": "0x2fbd9a134bc6d23e037a7d5eaaafe7c85e701999219a3ef2a8778e42f6a74689",
+    "factory": "0xb34e653367113da451d47734504fc0b504920ff53c04fbe1071e1d7e981f4ac8",
+    "seals": "0xfac9206f36c831d81542c7d3db98973746865f5e4b922603e75658c0ac32bad2"
+  },
+  "transactions": {
+    "helper": "0xd79f4517728283f6dc38afe5b8fa1720c1e9575a6d32d2ab71ef21de480d43b2",
+    "verifier": "0x7c957947708361f31bd9b49226b08e953d5141fb25a0dc1c39949c5bb3dd40c0",
+    "registry": "0x5b4742168a97c992020ed88758a0a9f2bdc1dd8e086a0d0e657daff7eaf94a70",
+    "factory": "0x83d34996d0ff5124fcca7b9d397cf9576cd1a53af6750757b75fc18d34b8ce5c",
+    "seals": "0x8645ffd8eb0392dafa19cd98b4d1f4595277494dd99185ebfeea6881609de7ad"
+  }
+}

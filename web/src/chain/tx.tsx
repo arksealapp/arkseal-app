@@ -53,8 +53,8 @@ export function explain(e: unknown): string {
   return e instanceof Error ? e.message : 'Something went wrong.';
 }
 
-/** Robinhood Chain refuses transactions above 32 million gas. Signature checks cost a lot here, so spare gas must stop there. */
-const MAX_GAS = 32_000_000n;
+/** Ink refuses transactions above 2^24 gas (EIP-7825). A new vault needs 13.6 million, so spare gas must stop there. */
+const MAX_GAS = 16_777_216n;
 const withSpare = (gas: bigint) => { const g = (gas * 12n) / 10n; return gas <= MAX_GAS && g > MAX_GAS ? MAX_GAS : g; };
 
 export function TxProvider({ children }: { children: ReactNode }) {

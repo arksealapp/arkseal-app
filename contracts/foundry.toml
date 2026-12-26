@@ -4,7 +4,7 @@ out = "out"
 libs = ["lib"]
 test = "test"
 solc_version = "0.8.30"
-# Robinhood Chain (ArbOS 61) executes Osaka opcodes incl. CLZ: verified via eth_call.
+# Ink runs the OP Stack Karst upgrade: Osaka opcodes incl. CLZ (verified via eth_call) and at most 16,777,216 gas per transaction.
 evm_version = "osaka"
 optimizer = true
 optimizer_runs = 10000

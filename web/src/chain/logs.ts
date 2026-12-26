@@ -2,16 +2,24 @@ import { erc20Abi, parseEventLogs, zeroAddress, type Address, type Hex, type Log
 import { factoryAbi, sealsAbi, vaultAbi } from './abi.ts';
 import { client, type Deployment } from './config.ts';
 
-/** Robinhood Chain answers at most 10 million blocks per request, and only for one contract at a time. */
-const SPAN = 10_000_000n, AT_ONCE = 4;
+/** Blocks per request, and requests at once: the client sends them in groups of 20. Ink makes 86,400 blocks a day. */
+const SPAN = 50_000n, AT_ONCE = 80;
 
 /** Never the cached number: a transaction that was just confirmed has to be included. */
 const newest = () => client.getBlockNumber({ cacheTime: 0 });
 
-/** All matching logs since Arkseal was deployed. Fails as a whole rather than returning a list with holes. */
-async function logsOf(d: Deployment, latest: bigint, queries: { address: Address; event: unknown; args?: object }[]): Promise<Log[]> {
+/** First block with this contract, so the search can skip everything before it. Not worth the questions while the range is short. */
+async function firstBlock(d: Deployment, address: Address, latest: bigint): Promise<bigint> {
+  let lo = BigInt(d.deployBlock ?? 0), hi = latest;
+  if (hi - lo < SPAN * 20n) return lo;
+  while (lo < hi) { const mid = (lo + hi) / 2n; if (await client.getCode({ address, blockNumber: mid })) hi = mid; else lo = mid + 1n; }
+  return lo;
+}
+
+/** All matching logs since `first`. Fails as a whole rather than returning a list with holes. */
+async function logsOf(first: bigint, latest: bigint, queries: { address: Address | Address[]; event: unknown; args?: object }[]): Promise<Log[]> {
   const jobs: (() => Promise<Log[]>)[] = [];
-  for (const q of queries) for (let from = BigInt(d.deployBlock ?? 0); from <= latest; from += SPAN) {
+  for (const q of queries) for (let from = first; from <= latest; from += SPAN) {
     const end = from + SPAN - 1n;
     jobs.push(() => client.getLogs({ ...q, fromBlock: from, toBlock: end < latest ? end : latest } as never) as Promise<Log[]>);
   }
@@ -24,7 +32,7 @@ const event = (abi: readonly { type: string; name?: string }[], name: string) =>
 export interface Sealed { key: Hex; documentHash: Hex; time: bigint; tx: Hex }
 /** Seals by one key or of one document, newest first. */
 export async function findSeals(d: Deployment, by: { key: Hex } | { documentHash: Hex }): Promise<Sealed[]> {
-  const logs = await logsOf(d, await newest(), [{ address: d.seals, event: event(sealsAbi, 'Sealed'), args: by }]);
+  const logs = await logsOf(BigInt(d.deployBlock ?? 0), await newest(), [{ address: d.seals, event: event(sealsAbi, 'Sealed'), args: by }]);
   return parseEventLogs({ abi: sealsAbi, eventName: 'Sealed', logs })
     .map((l) => ({ key: l.args.key, documentHash: l.args.documentHash, time: l.args.time, tx: l.transactionHash })).sort((a, b) => Number(b.time - a.time));
 }
@@ -38,14 +46,14 @@ export type Happened = { block: bigint; tx: Hex; id: string } & (
 
 /** What happened in a vault, newest first. Incoming tokens are looked up for `held` and for every token that ever left. */
 export async function readHistory(d: Deployment, vault: Address, held: Address[]): Promise<Happened[]> {
-  const latest = await newest();
+  const latest = await newest(), first = await firstBlock(d, vault, latest);
   const [own, made] = await Promise.all([
-    logsOf(d, latest, [{ address: vault, event: undefined }]),
-    logsOf(d, latest, [{ address: d.factory, event: event(factoryAbi, 'VaultCreated'), args: { vault } }]),
+    logsOf(first, latest, [{ address: vault, event: undefined }]),
+    logsOf(first, latest, [{ address: d.factory, event: event(factoryAbi, 'VaultCreated'), args: { vault } }]),
   ]);
   const events = parseEventLogs({ abi: vaultAbi, logs: own });
   const tokens = [...new Set([...held, ...events.flatMap((e) => (e.eventName === 'Withdrawn' ? [e.args.asset] : []))].map((a) => a.toLowerCase() as Address))].filter((a) => a !== zeroAddress);
-  const received = parseEventLogs({ abi: erc20Abi, eventName: 'Transfer', logs: await logsOf(d, latest, tokens.map((address) => ({ address, event: event(erc20Abi, 'Transfer'), args: { to: vault } }))) });
+  const received = parseEventLogs({ abi: erc20Abi, eventName: 'Transfer', logs: await logsOf(first, latest, tokens.length ? [{ address: tokens, event: event(erc20Abi, 'Transfer'), args: { to: vault } }] : []) });
   const recovered = new Set(events.flatMap((e) => (e.eventName === 'KeyChanged' && e.args.recovered ? [e.transactionHash] : [])));
 
   const rows: [Log, object | null][] = [
@@ -68,7 +76,7 @@ export async function readHistory(d: Deployment, vault: Address, held: Address[]
 }
 
 const times = new Map<bigint, Promise<bigint>>();
-/** The network leaves log timestamps at zero, so the time comes from the block itself. */
+/** Not every network puts the time into a log, so it comes from the block itself. */
 export function blockTime(block: bigint): Promise<bigint> {
   let t = times.get(block);
   if (!t) { t = client.getBlock({ blockNumber: block }).then((b) => b.timestamp); t.catch(() => times.delete(block)); times.set(block, t); }

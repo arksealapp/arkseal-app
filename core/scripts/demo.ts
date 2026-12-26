@@ -11,7 +11,7 @@ import { checkAddress } from '../src/exposure.js';
 import { createSeal, hashDocument, verifySeal } from '../src/seal.js';
 import { generateKeyPair, publicKeyFingerprint, type PqKeyPair } from '../src/crypto/keys.js';
 
-const PORT = Number(process.env.DEMO_PORT ?? 8546), RPC = `http://127.0.0.1:${PORT}`, MAX_GAS = 32_000_000n; // Robinhood Chain limit per transaction
+const PORT = Number(process.env.DEMO_PORT ?? 8546), RPC = `http://127.0.0.1:${PORT}`, MAX_GAS = 16_777_216n; // Ink limit per transaction (EIP-7825)
 const root = new URL('../../contracts/', import.meta.url);
 const art = (n: string): { abi: Abi; code: Hex } => {
   const p = new URL(`out/${n}.sol/${n}.json`, root);
@@ -37,7 +37,7 @@ const gas: Record<string, bigint> = {};
 const mined = async (label: string, hash: Hex) => {
   const r = await c.waitForTransactionReceipt({ hash });
   assert.equal(r.status, 'success', label);
-  if (label) { gas[label] = r.gasUsed; assert(r.gasUsed < MAX_GAS, `${label} needs more gas than Robinhood Chain allows`); }
+  if (label) { gas[label] = r.gasUsed; assert(r.gasUsed < MAX_GAS, `${label} needs more gas than Ink allows`); }
   return r;
 };
 const deploy = async (n: string, args: unknown[] = []) => {
@@ -113,6 +113,6 @@ assert.equal(fresh.verdict, 'not-seen');
 assert.deepEqual(fresh.chains[0]!.tokens!.map((t) => [t.symbol, t.balance]), [['tUSD', '40']]);
 step('checker: sender is exposed, receiver is not seen, token found');
 
-const price = BigInt(process.env.GAS_PRICE_WEI ?? 20_008_000); // Robinhood Chain on 2026-12-23
+const price = BigInt(process.env.GAS_PRICE_WEI ?? 1_855_690); // Ink on 2026-12-26
 console.table(Object.fromEntries(Object.entries(gas).map(([k, g]) => [k, { gas: Number(g), 'ETH at sampled price': (Number(g * price) / 1e18).toFixed(7) }])));
 process.exit(0);

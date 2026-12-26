@@ -51,7 +51,7 @@ button { cursor: pointer; }
 .foot p { color: var(--muted); margin-left: auto; }
 
 .social { display: flex; gap: 2px; } .social a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; transition: background-color .2s; } .social a:hover { background: var(--well); } .social svg { width: 18px; height: 18px; }
-.ca { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; min-height: 44px; padding-left: 18px; border-radius: 99px; background: #fff; font-size: 15px; } .ca > span { color: var(--muted); } .ca .cut { display: none; }
+.ca { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; min-height: 44px; padding-left: 18px; border-radius: 99px; background: #fff; font-size: 15px; white-space: nowrap; } .ca > span { color: var(--muted); } .ca .cut { display: none; }
 .ca button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px 0 6px; border: 0; background: none; border-radius: 99px; } .ca svg { width: 16px; }
 .bar-slot .ca { margin-bottom: 16px; box-shadow: var(--lift); }
 .admin { max-width: 760px; } @media (max-width: 1330px) { .top .social { display: none; } } @media (max-width: 1120px) { .top .wide-only { display: none; } }
@@ -155,7 +155,7 @@ dialog { border: 0; padding: 0; border-radius: 24px; width: min(560px, calc(100v
   .checkbar { grid-template-columns: 1fr; padding: 16px; } .checkbar input { font-size: 16px; } .bar-slot { padding-block: 150px 24px; } .globe-btn { right: 20px; bottom: 176px; } .top .btn.small { padding-inline: 14px; }
   .delay ol { grid-template-columns: 1fr; gap: 0; } .delay li, .delay li:nth-child(2), .delay li:last-child { border-top: 0; border-left: 2px solid var(--ink); padding: 0 0 26px 24px; } .delay li:nth-child(2) { border-left-style: dashed; } .delay li:last-child { border-color: transparent; padding-bottom: 0; } .delay li::before { top: 5px; left: -8px; }
   .after { flex-direction: column; align-items: start; } .limits > div, .inline { grid-template-columns: minmax(0, 1fr); } .inline .btn { margin-top: 0; } .printed { flex-direction: column; align-items: start; } .seg button { padding: 0 clamp(8px, 3.4vw, 14px); }
-  .bar-slot { text-align: left; } .ca .full { display: none; } .ca .cut { display: inline; }
+  .bar-slot { text-align: left; } .ca .full { display: none; } .ca .cut { display: inline; } .hero:has(.ca) .globe-btn { bottom: 246px; }
   .tokens .addr { min-width: 0; }
   .history li { flex-direction: column; }
 }
@@ -193,4 +193,4 @@ dialog { border: 0; padding: 0; border-radius: 24px; width: min(560px, calc(100v
   .delay li::after { inset: 0 auto 0 -2px; width: 2px; height: auto; transform: scaleY(calc(1 - var(--p))); transform-origin: bottom; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation-duration: 3s !important; } }
-@media (max-width: 360px) { .wrap { padding-inline: 16px; } .top .end { gap: 6px; } .top .btn.small { padding-inline: 10px; font-size: 14px; } .brand { font-size: 19px; gap: 7px; } }
+@media (max-width: 360px) { .ca { gap: 8px; padding-left: 14px; } .ca > span { display: none; } .wrap { padding-inline: 16px; } .top .end { gap: 6px; } .top .btn.small { padding-inline: 10px; font-size: 14px; } .brand { font-size: 19px; gap: 7px; } }

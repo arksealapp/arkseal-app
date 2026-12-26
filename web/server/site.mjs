@@ -14,7 +14,7 @@ const env = process.env, PORT = Number(env.SITE_PORT ?? 8788), DATA = env.SITE_D
 const PASSWORD = env.ADMIN_PASSWORD, IP_HEADER = env.IP_HEADER?.toLowerCase(); // behind nginx: x-real-ip. Only set it when a proxy overwrites that header.
 const SITE_URL = env.SITE_URL ? new URL(env.SITE_URL).origin : ''; // public address, such as https://example.com. Link previews need it.
 // Keys are opened in the browser, so a page may only run its own code and only talk to these networks. Keep in step with core/src/exposure.ts.
-const RPC = ['https://rpc.mainnet.chain.robinhood.com', ...['ethereum', 'base', 'arbitrum-one', 'optimism', 'bsc', 'polygon-bor'].map((n) => `https://${n}-rpc.publicnode.com`)];
+const RPC = ['ink', 'ethereum', 'base', 'arbitrum-one', 'optimism', 'bsc', 'polygon-bor'].map((n) => `https://${n}-rpc.publicnode.com`);
 const CSP = ["default-src 'none'", "script-src 'self'", "style-src 'self'", "font-src 'self' data:", "img-src 'self' data:", `connect-src 'self' ${RPC.join(' ')}`, "form-action 'self'", "base-uri 'none'", "frame-ancestors 'none'"].join('; ');
 const HOUR = 3_600_000, LOCK = 900_000, TRIES = 5;
 const sha = (v) => createHash('sha256').update(v).digest();

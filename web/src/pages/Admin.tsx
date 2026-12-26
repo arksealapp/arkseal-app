@@ -41,7 +41,7 @@ function Edit({ token, site, leave }: { token: string; site: Site; leave(expired
       e.preventDefault(); setBusy(true); setError(''); setSaved(false);
       siteApi<Site>('/admin/save', f, token).then((r) => { setF(r); show(r); setSaved(true); }, (x: Error & { status?: number }) => { if (x.status === 401) leave(true); else setError(x.message); }).finally(() => setBusy(false));
     }}>
-      <Field label="Contract address (CA)" className="mono" spellCheck={false} placeholder="0x…" value={f.ca} disabled={busy} onChange={set('ca')} hint="Visitors copy this and may send money based on it. Check every character." />
+      <Field label="Contract address (CA)" className="mono" spellCheck={false} placeholder="0x…" value={f.ca} disabled={busy} onChange={set('ca')} hint="The $ARKS ticker appears together with it. Visitors copy this and may send money based on it. Check every character." />
       <Field label="X" placeholder="https://x.com/name" value={f.x} disabled={busy} onChange={set('x')} />
       <Field label="GitHub" placeholder="https://github.com/name" value={f.github} disabled={busy} onChange={set('github')} />
       <p className="muted">Leave a field empty to take it off the website.</p>

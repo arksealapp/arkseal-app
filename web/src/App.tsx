@@ -29,7 +29,7 @@ function Header() {
     setOpen(false);
     window.scrollTo(0, 0);
     const page = NAV.find(([p]) => pathname.startsWith(p))?.[1] ?? (pathname === '/admin' ? 'Admin' : undefined);
-    document.title = page ? `${page} | Arkseal` : 'Arkseal | Post-quantum vault on Robinhood Chain';
+    document.title = page ? `${page} | Arkseal` : 'Arkseal | Post-quantum vault on Ink';
   }, [pathname]);
   useEffect(() => {
     if (!open) return;

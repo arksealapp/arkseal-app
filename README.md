@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img alt="Robinhood Chain" src="https://img.shields.io/badge/network-Robinhood%20Chain-0b0b0b?style=flat-square">
+  <img alt="Ink" src="https://img.shields.io/badge/network-Ink-0b0b0b?style=flat-square">
   <img alt="ML-DSA-44, FIPS 204" src="https://img.shields.io/badge/signature-ML--DSA--44%20(FIPS%20204)-0b0b0b?style=flat-square">
   <img alt="Solidity 0.8.30" src="https://img.shields.io/badge/contracts-Solidity%200.8.30-0b0b0b?style=flat-square&logo=solidity">
 </p>
@@ -24,7 +24,7 @@
 ---
 
 **Arkseal keeps ETH and tokens in a vault that your wallet key cannot open.** Every withdrawal needs a
-signature from a post-quantum key (ML-DSA-44, the FIPS 204 standard), and a contract on Robinhood Chain
+signature from a post-quantum key (ML-DSA-44, the FIPS 204 standard), and a contract on Ink
 checks it. Your wallet only sends the transaction and pays the network fee.
 
 Why it matters: a wallet address is a hash, but the first transaction it signs puts the public key on the
@@ -46,7 +46,7 @@ known today.
 ```mermaid
 flowchart LR
     K["Your key file<br/><sub>opened in the browser with your password</sub>"] -- "ML-DSA signature" --> W["Any wallet<br/><sub>sends it and pays the fee</sub>"]
-    W --> V["Your vault<br/><sub>contract on Robinhood Chain</sub>"]
+    W --> V["Your vault<br/><sub>contract on Ink</sub>"]
     V -- "is this signature valid?" --> M["ML-DSA-44 verifier<br/><sub>on-chain</sub>"]
     V -- "yes" --> R["Recipient"]
 ```
@@ -66,7 +66,7 @@ flowchart LR
 | Someone has your key file and its password | **They can withdraw at once.** The waiting period only covers the backup key |
 | You lose the key file, with a backup key set | The backup key takes over after the waiting period |
 | You lose the key file, without a backup key | **The contents are locked forever.** Nobody can reset it |
-| Robinhood Chain, its bridge or a token contract breaks | Not covered. They still use older cryptography |
+| Ink, its bridge or a token contract breaks | Not covered. They still use older cryptography |
 | Token amounts and NFTs | Tokens cannot be capped by the contract. NFTs are not supported |
 
 A seal proves that the holder of a key signed a fingerprint no later than the recorded time. It does not prove who
@@ -74,23 +74,25 @@ that person is or that the document is true. The full list is on [arkseal.xyz/li
 
 ## Contracts
 
-Live on Robinhood Chain (chain ID 4663):
+Live on Ink (chain ID 57073):
 
 | Contract | Address |
 |---|---|
-| Vault factory | [`0x38E4A4291772AFE16fF584b5BB1CF9438c7160da`](https://robinhoodchain.blockscout.com/address/0x38E4A4291772AFE16fF584b5BB1CF9438c7160da) |
-| Seals | [`0xBA9A4984c086d7E999aD00Df3e743ede879fE1ca`](https://robinhoodchain.blockscout.com/address/0xBA9A4984c086d7E999aD00Df3e743ede879fE1ca) |
-| Key registry (existing contract) | [`0x6985bF95a702CDc20e4D0C56cafA55d6B907D557`](https://robinhoodchain.blockscout.com/address/0x6985bF95a702CDc20e4D0C56cafA55d6B907D557) |
-| ML-DSA-44 verifier (existing contract) | [`0x24D4bCd682dc47b081Cfe49281B7E6E6b5A53FD7`](https://robinhoodchain.blockscout.com/address/0x24D4bCd682dc47b081Cfe49281B7E6E6b5A53FD7) |
+| Vault factory | [`0xBfBc93Cc17E348A75dF14E74Df115711De6E8d49`](https://explorer.inkonchain.com/address/0xBfBc93Cc17E348A75dF14E74Df115711De6E8d49) |
+| Seals | [`0x7BcaD0efaCd707ED0813F000F31C210c80cDfc73`](https://explorer.inkonchain.com/address/0x7BcaD0efaCd707ED0813F000F31C210c80cDfc73) |
+| Key registry | [`0xBaac41FDFA92431d93955055c8a63A15290e799d`](https://explorer.inkonchain.com/address/0xBaac41FDFA92431d93955055c8a63A15290e799d) |
+| ML-DSA-44 verifier | [`0xE598f766725Ff0D49B51F5092CbcE7Fbf322bb93`](https://explorer.inkonchain.com/address/0xE598f766725Ff0D49B51F5092CbcE7Fbf322bb93) |
+| Keccak helper | [`0x74b938919951bfbd918562FD2581B587E2d0BD40`](https://explorer.inkonchain.com/address/0x74b938919951bfbd918562FD2581B587E2d0BD40) |
 
 Do not send funds to these addresses. Deposits go to your own vault, which the factory creates for you.
 
-The deployment record, with code hashes and transactions, is in
-[`web/public/deployments/4663.json`](web/public/deployments/4663.json). To compare a hash yourself:
+All five are deployed through the public CREATE2 factory, so each address follows from the code itself
+([`contracts/script/Deployer.sol`](contracts/script/Deployer.sol)). The deployment record, with code hashes and transactions, is in
+[`web/public/deployments/57073.json`](web/public/deployments/57073.json). To compare a hash yourself:
 
 ```sh
-cast codehash 0x38E4A4291772AFE16fF584b5BB1CF9438c7160da --rpc-url https://rpc.mainnet.chain.robinhood.com
-# 0xe6e86d4b6add392aa4e90faaa9440a28ed823f4fe0c74341383879774b728e0c
+cast codehash 0xBfBc93Cc17E348A75dF14E74Df115711De6E8d49 --rpc-url https://rpc-gel.inkonchain.com
+# 0xb34e653367113da451d47734504fc0b504920ff53c04fbe1071e1d7e981f4ac8
 ```
 
 ## Repository
@@ -101,7 +103,9 @@ contracts/
   src/ArksealVaultFactory.sol   creates vaults and lists them by key
   src/ArksealSeals.sol          dated document seals
   src/ArksealAuth.sol           the message format that gets signed
+  src/KeyRegistry.sol           checks public keys and prepares them for the verifier
   src/vendor/                   ML-DSA-44 verifier by Fireblocks
+  script/                       deployment with fixed addresses
 core/
   src/crypto/                   keys, signatures and encrypted key files
   src/auth.ts                   the same message format in TypeScript

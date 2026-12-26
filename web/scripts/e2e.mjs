@@ -33,7 +33,7 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true, reducedMotion: 'reduce' });
   await ctx.route('**/deployments/31337.json', (r) => r.fulfill({ json: deployment }));
   // The wallet check reads public chains; here they answer from this test. Only Base has a transaction.
-  await ctx.route(/publicnode\.com|chain\.robinhood\.com/, (r) => {
+  await ctx.route(/publicnode\.com|inkonchain\.com/, (r) => {
     const one = (q) => ({ jsonrpc: '2.0', id: q.id, ...(q.method === 'eth_call' ? { error: { code: -32000, message: 'no' } } : { result: { eth_getCode: '0x', eth_getTransactionCount: r.request().url().includes('base-') && nonce ? '0x5' : '0x0', eth_getBalance: '0x16345785d8a0000' }[q.method] ?? '0x1' }) });
     const q = r.request().postDataJSON();
     return r.fulfill({ json: Array.isArray(q) ? q.map(one) : one(q) });

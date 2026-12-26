@@ -116,11 +116,11 @@ function SealSection() {
   );
 }
 
-const COSTS = [['New vault', '0.00027'], ['Backup key', '0.00028'], ['Withdrawal', '0.00003'], ['Document seal', '0.00003']];
+const COSTS = [['New vault', '0.000025'], ['Backup key', '0.000026'], ['Withdrawal', '0.000003'], ['Document seal', '0.000003']];
 const Costs = () => (
   <section className="sec"><div className="wrap split">
     <div data-r><h2>Network fees and limits</h2>
-      <p>Arkseal takes no fee. These are network fees measured on a test network at Robinhood Chain’s gas price of 23 December 2026. Layer 1 data costs are not included.</p>
+      <p>Arkseal takes no fee. These are network fees measured on a test network at Ink’s gas price of 26 December 2026. Layer 1 data costs, a tiny part at that time, are not included.</p>
       <p>The vault does not protect the chain, its bridge or the token contracts, which still use older cryptography.</p>
       <Link className="btn line" to="/limits">Read the limits</Link></div>
     <table className="costs"><thead><tr><th scope="col">Action</th><th scope="col">Network fee</th></tr></thead><tbody>{COSTS.map(([a, c], i) => <tr key={a} data-r style={{ '--d': `${i * 90}ms` } as React.CSSProperties}><th scope="row">{a}</th><td>{c} ETH</td></tr>)}</tbody></table>

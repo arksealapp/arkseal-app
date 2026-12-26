@@ -1,11 +1,11 @@
 import { createPublicClient, erc20Abi, formatUnits, getAddress, http, isAddress, type Address, type Hex } from 'viem';
-import robinhoodTokens from './tokens.4663.json' with { type: 'json' };
+import inkTokens from './tokens.57073.json' with { type: 'json' };
 
 export interface ChainInfo { id: number; name: string; coin: string; rpc: string; /** tokens to look for; others are not reported */ tokens?: Address[] }
 
 /** The same key works on every EVM chain, so one transaction on any of them exposes it on all of them. */
 export const CHAINS: ChainInfo[] = [
-  { id: 4663, name: 'Robinhood Chain', coin: 'ETH', rpc: 'https://rpc.mainnet.chain.robinhood.com', tokens: robinhoodTokens.map((t) => t[1] as Address) },
+  { id: 57073, name: 'Ink', coin: 'ETH', rpc: 'https://ink-rpc.publicnode.com', tokens: inkTokens.map((t) => t[1] as Address) },
   { id: 1, name: 'Ethereum', coin: 'ETH', rpc: 'https://ethereum-rpc.publicnode.com' },
   { id: 8453, name: 'Base', coin: 'ETH', rpc: 'https://base-rpc.publicnode.com' },
   { id: 42161, name: 'Arbitrum One', coin: 'ETH', rpc: 'https://arbitrum-one-rpc.publicnode.com' },
@@ -39,14 +39,14 @@ export function verdictOf(chains: Pick<ChainResult, 'status'>[]): Verdict {
 }
 
 const MULTICALL: Address = '0xcA11bde05977b3631167028862bE2a173976CA11';
-/** Token names are written by strangers: keep short, printable ASCII only. */
-export const cleanSymbol = (s: string) => s.replace(/[^\x21-\x7e]/g, '').slice(0, 12) || '?';
+/** Token names are written by strangers: keep short, printable ASCII only. USD₮0 becomes USDT0, not USD0, which is another token. */
+export const cleanSymbol = (s: string) => s.replace(/₮/g, 'T').replace(/[^\x21-\x7e]/g, '').slice(0, 12) || '?';
 
 const clientFor = (rpc: string) => createPublicClient({ transport: http(rpc, { timeout: 12_000, retryCount: 1, batch: true }) });
 
 async function readTokens(client: ReturnType<typeof clientFor>, owner: Address, list: Address[]): Promise<{ tokens: Token[]; complete: boolean }> {
   const read = (contracts: { address: Address; abi: typeof erc20Abi; functionName: 'balanceOf' | 'symbol' | 'decimals'; args?: [Address] }[]) =>
-    client.multicall({ contracts: contracts as never, multicallAddress: MULTICALL }) as Promise<{ status: 'success' | 'failure'; result?: unknown }[]>;
+    client.multicall({ batchSize: 8192, contracts: contracts as never, multicallAddress: MULTICALL }) as Promise<{ status: 'success' | 'failure'; result?: unknown }[]>;
   const balances = await read(list.map((address) => ({ address, abi: erc20Abi, functionName: 'balanceOf', args: [owner] })));
   let complete = balances.every((b) => b.status === 'success');
   const held = list.flatMap((address, i) => (balances[i]!.result ? [{ address, raw: balances[i]!.result as bigint }] : []));

@@ -56,11 +56,11 @@ try {
   await ctx.exposeBinding('cspHit', (_s, v) => { if (!v.includes('127.0.0.1:8547')) problems.push(`Blocked by the content policy: ${v}`); });
   await ctx.addInitScript(() => addEventListener('securitypolicyviolation', (e) => window.cspHit(`${e.effectiveDirective} ${e.blockedURI}`)));
   const asked = new Set();
-  await ctx.route(/publicnode\.com|chain\.robinhood\.com/, (r) => { asked.add(new URL(r.request().url()).host); return r.abort(); });
+  await ctx.route(/publicnode\.com|inkonchain\.com/, (r) => { asked.add(new URL(r.request().url()).host); return r.abort(); });
   for (const p of [page, visitor]) { p.setDefaultTimeout(12_000); p.on('pageerror', (e) => problems.push(e.message)); }
   const shot = async (p, n) => { if (shots) { await p.waitForTimeout(400); await p.screenshot({ path: join(shots, `${n}.png`) }); } };
   await visitor.goto(WEB); await visitor.locator('h1').waitFor();
-  assert.equal(await visitor.locator('.social, .ca').count(), 0);
+  assert.equal(await visitor.locator('.social, .ca').count(), 0); assert.equal(await visitor.getByText('$ARKS').count(), 0);
   await page.goto(`${WEB}/admin`);
   const btn = (n) => page.getByRole('button', { name: n, exact: true });
   await page.getByLabel('Password').fill('wrong'); await btn('Sign in').click(); await page.getByText('Wrong password.').waitFor();
@@ -70,6 +70,7 @@ try {
   await btn('Save changes').click(); await page.getByText('Saved.').waitFor(); await shot(page, 'admin');
   assert.deepEqual(await site(), { ca: CA, x: 'https://x.com/arkseal', github: 'https://github.com/arkseal/app' });
   await visitor.bringToFront(); await visitor.locator('.hero .ca').waitFor();
+  assert.equal(await visitor.locator('.hero .ca b').textContent(), '$ARKS');
   assert.deepEqual(await visitor.locator('header .social a').evaluateAll((a) => a.map((e) => e.href)), ['https://x.com/arkseal', 'https://github.com/arkseal/app']);
   await visitor.locator('.hero .ca button').click(); await visitor.locator('.hero .ca').getByText('Copied').waitFor();
   assert.equal(await visitor.evaluate(() => navigator.clipboard.readText()), CA);
@@ -89,7 +90,10 @@ try {
     await visitor.setViewportSize({ width, height: 800 }); await visitor.goto(WEB + p); await visitor.locator('.foot .ca').waitFor();
     const over = await visitor.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.scroll, svg')).map((e) => `${e.tagName}.${e.className}`).slice(0, 4));
     assert.deepEqual(over, [], `${p} is wider than ${width}px`);
-    if (p === '/') { await shot(visitor, `home-${width}`); await visitor.locator('.foot').scrollIntoViewIfNeeded(); await shot(visitor, `foot-${width}`); }
+    if (p === '/') {
+      const [a, b] = await Promise.all(['.hero .ca', '.globe-btn'].map((s) => visitor.locator(s).boundingBox()));
+      assert.ok(a.height < 50, `the address wraps at ${width}px`); assert.ok(a.x + a.width <= b.x || a.y >= b.y + b.height || b.y >= a.y + a.height, `the globe button covers the address at ${width}px`);
+      await shot(visitor, `home-${width}`); await visitor.locator('.foot').scrollIntoViewIfNeeded(); await shot(visitor, `foot-${width}`); }
   }
   assert.equal(await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }])), '[{},{}]');
   await halt(); await start();

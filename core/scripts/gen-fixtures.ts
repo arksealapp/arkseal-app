@@ -24,7 +24,7 @@ const doc: Hex = `0x${'d0'.repeat(32)}`;
 const out: Record<string, string> = {
   pkA: toHex(A.publicKey), pkB: toHex(B.publicKey), pkC: toHex(C.publicKey), doc,
   ethMessage: toHex(encodeMessage(eth, { chainId: 31337, contract: VAULT, nonce: 0n, deadline })),
-  eth0: sign(A, eth, 0n), eth0KeyB: sign(B, eth, 0n), eth0Chain: sign(A, eth, 0n, VAULT, 4663), eth0Vault: sign(A, eth, 0n, OTHER),
+  eth0: sign(A, eth, 0n), eth0KeyB: sign(B, eth, 0n), eth0Chain: sign(A, eth, 0n, VAULT, 57073), eth0Vault: sign(A, eth, 0n, OTHER),
   tok0: sign(A, tok, 0n), eth1: sign(A, eth, 1n), eth1KeyB: sign(B, eth, 1n), eth1KeyC: sign(C, eth, 1n),
   backup0: sign(A, bk('setBackup'), 0n), backup0Accept: sign(B, bk('acceptBackup'), 0n), backup0Unproven: sign(A, bk('acceptBackup'), 0n),
   short0: sign(A, bk('setBackup', fp(B), 2n * DAY - 1n), 0n), short0Accept: sign(B, bk('acceptBackup', fp(B), 2n * DAY - 1n), 0n),

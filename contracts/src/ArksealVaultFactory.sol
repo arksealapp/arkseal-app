@@ -7,14 +7,14 @@ import {KeyRegistry} from "./KeyRegistry.sol";
 import {IMLDSAVerifier} from "./vendor/fireblocks-mldsa/IMLDSAVerifier.sol";
 
 /// @title ArksealVaultFactory: creates vaults and lists them by key (EXPERIMENTAL, UNAUDITED)
-/// @notice Runs only on a local chain (31337) or on Robinhood Chain (4663). On 4663 the verifier and registry are
+/// @notice Runs only on a local chain (31337) or on Ink (57073). On Ink the verifier and registry are
 ///         pinned by address and code hash, and the ETH cap per vault cannot exceed MAINNET_MAX_ETH_CAP.
 contract ArksealVaultFactory is IVaultIndex {
     uint256 public constant MAINNET_MAX_ETH_CAP = 0.01 ether;
-    address internal constant MAINNET_VERIFIER = 0x24D4bCd682dc47b081Cfe49281B7E6E6b5A53FD7;
-    bytes32 internal constant MAINNET_VERIFIER_CODEHASH = 0xef0f1e3bc1bc2007290bace64f125dc9e0501c460bfc461ff27dfd84f24b204e;
-    address internal constant MAINNET_REGISTRY = 0x6985bF95a702CDc20e4D0C56cafA55d6B907D557;
-    bytes32 internal constant MAINNET_REGISTRY_CODEHASH = 0x187edbf49548ee4967484a6c2cf44642f3b2d9b1d0a761c0cb34f5d2f02eab50;
+    address internal constant MAINNET_VERIFIER = 0xE598f766725Ff0D49B51F5092CbcE7Fbf322bb93;
+    bytes32 internal constant MAINNET_VERIFIER_CODEHASH = 0x34a1370c3ddbc6db2fe3d52b58c2900f8c8cc8b82d75e6d9c1cc3af0bc72fdc7;
+    address internal constant MAINNET_REGISTRY = 0xBaac41FDFA92431d93955055c8a63A15290e799d;
+    bytes32 internal constant MAINNET_REGISTRY_CODEHASH = 0x2fbd9a134bc6d23e037a7d5eaaafe7c85e701999219a3ef2a8778e42f6a74689;
 
     IMLDSAVerifier public immutable verifier;
     KeyRegistry public immutable registry;
@@ -33,7 +33,7 @@ contract ArksealVaultFactory is IVaultIndex {
     error NotVault();
 
     constructor(IMLDSAVerifier verifier_, KeyRegistry registry_, uint256 ethCap_) {
-        if (block.chainid == 4663) {
+        if (block.chainid == 57073) {
             if (
                 address(verifier_) != MAINNET_VERIFIER || address(verifier_).codehash != MAINNET_VERIFIER_CODEHASH
                     || address(registry_) != MAINNET_REGISTRY || address(registry_).codehash != MAINNET_REGISTRY_CODEHASH

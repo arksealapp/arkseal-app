@@ -49,9 +49,9 @@ export default function Check() {
         <section className="card"><h2>Chains</h2>
           <div className="scroll"><table className="tbl"><thead><tr><th scope="col">Chain</th><th scope="col">Public key</th><th scope="col">Transactions sent</th><th scope="col">Balance</th></tr></thead>
             <tbody>{report.chains.map((c) => <tr key={c.chainId}><th scope="row">{c.name}</th><td><span className={`tag ${c.status}`}>{STATUS[c.status]}</span></td><td>{c.transactionsSent?.toLocaleString('en') ?? ''}</td><td>{c.balance === undefined ? '' : `${trim(c.balance)} ${c.coin}`}</td></tr>)}</tbody></table></div>
-          {elsewhere && report.verdict !== 'contract' && <p className="muted">Vaults exist on Robinhood Chain only. Balances on the other chains have to be bridged there first.</p>}
+          {elsewhere && report.verdict !== 'contract' && <p className="muted">Vaults exist on Ink only. Balances on the other chains have to be bridged there first.</p>}
         </section>
-        {tokens && <section className="card"><h2>Tokens on Robinhood Chain</h2>
+        {tokens && <section className="card"><h2>Tokens on Ink</h2>
           {!tokens.tokensComplete && <Note tone="warn">Some tokens could not be read, so this list may be short.</Note>}
           {tokens.tokens!.length ? <ul className="tokens">{tokens.tokens!.map((t) => <li key={t.address}><b>{t.symbol}</b><span>{trim(t.balance)}</span><Addr value={t.address} /></li>)}</ul> : tokens.tokensComplete && <p className="muted">None of the {CHAINS[0]!.tokens!.length} listed tokens are held here.</p>}
           <AddedTokens {...added} />
